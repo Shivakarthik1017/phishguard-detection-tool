@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard – Phishing Detection Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="M9 12l2 2 4-4"/>
+                </svg>
+                <h1>PhishGuard</h1>
+            </div>
+            <p class="tagline">Advanced Phishing Detection System</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="input-group">
+                    <label for="url-input">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                        </svg>
+                        URL to Analyze
+                    </label>
+                    <input type="text" id="url-input" placeholder="https://example.com" autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <label for="email-content">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                        Email Content
+                    </label>
+                    <textarea id="email-content" rows="6" placeholder="Paste email content here for analysis..."></textarea>
+                </div>
+
+                <button id="analyze-btn" class="analyze-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    Analyze
+                </button>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="results-section hidden">
+                <!-- Risk Meter -->
+                <div class="risk-meter-container">
+                    <h2>Threat Level</h2>
+                    <div class="risk-meter">
+                        <div class="risk-meter-bg">
+                            <div id="risk-indicator" class="risk-indicator"></div>
+                        </div>
+                        <div class="risk-labels">
+                            <span>Safe</span>
+                            <span>Suspicious</span>
+                            <span>Dangerous</span>
+                        </div>
+                    </div>
+                    <div class="risk-score">
+                        <span id="risk-score-value">0</span>
+                        <span class="risk-score-label">/ 100 Risk Score</span>
+                    </div>
+                    <div id="risk-level" class="risk-level"></div>
+                </div>
+
+                <!-- Detailed Results -->
+                <div class="results-grid">
+                    <!-- URL Analysis -->
+                    <div id="url-results" class="result-card">
+                        <h3>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                            </svg>
+                            URL Analysis
+                        </h3>
+                        <div id="url-analysis" class="analysis-content"></div>
+                    </div>
+
+                    <!-- Email Analysis -->
+                    <div id="email-results" class="result-card">
+                        <h3>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                            Email Analysis
+                        </h3>
+                        <div id="email-analysis" class="analysis-content"></div>
+                    </div>
+                </div>
+
+                <!-- Highlighted Content -->
+                <div id="highlighted-section" class="result-card hidden">
+                    <h3>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        Suspicious Elements Highlighted
+                    </h3>
+                    <div id="highlighted-content" class="highlighted-content"></div>
+                </div>
+
+                <!-- Safety Tips -->
+                <div class="result-card tips-card">
+                    <h3>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16v-4"/>
+                            <path d="M12 8h.01"/>
+                        </svg>
+                        Security Recommendations
+                    </h3>
+                    <ul id="safety-tips" class="tips-list"></ul>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>PhishGuard &copy; 2024 | Educational Phishing Detection Tool</p>
+            <p class="disclaimer">This tool is for educational purposes only. Always verify suspicious communications through official channels.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Fallback in case DOMContentLoaded already fired
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', PhishGuard.init);
+        } else {
+            // DOM already loaded, initialize manually
+            if (typeof PhishGuard !== 'undefined') {
+                PhishGuard.init();
+            }
+        }
+    </script>
+</body>
+</html>

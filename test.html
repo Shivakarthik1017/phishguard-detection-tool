@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-result { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <h1>PhishGuard Test Page</h1>
+    <div id="test-output"></div>
+
+    <script>
+        // Test the JavaScript modules
+        function runTests() {
+            const output = document.getElementById('test-output');
+            
+            try {
+                // Test URL Analyzer
+                if (typeof URLAnalyzer !== 'undefined') {
+                    const urlResult = URLAnalyzer.analyze('http://192.168.1.1/login');
+                    output.innerHTML += `<div class="test-result success">✅ URL Analyzer working: Score ${urlResult.score}</div>`;
+                } else {
+                    output.innerHTML += `<div class="test-result error">❌ URL Analyzer not loaded</div>`;
+                }
+                
+                // Test Email Analyzer
+                if (typeof EmailAnalyzer !== 'undefined') {
+                    const emailResult = EmailAnalyzer.analyze('Urgent! Please verify your account immediately!');
+                    output.innerHTML += `<div class="test-result success">✅ Email Analyzer working: ${emailResult.keywords.length} keywords found</div>`;
+                } else {
+                    output.innerHTML += `<div class="test-result error">❌ Email Analyzer not loaded</div>`;
+                }
+                
+                // Test Risk Calculator
+                if (typeof RiskCalculator !== 'undefined') {
+                    const riskResult = RiskCalculator.calculate(50, 30);
+                    output.innerHTML += `<div class="test-result success">✅ Risk Calculator working: ${riskResult.score} (${riskResult.level})</div>`;
+                } else {
+                    output.innerHTML += `<div class="test-result error">❌ Risk Calculator not loaded</div>`;
+                }
+                
+                // Test PhishGuard
+                if (typeof PhishGuard !== 'undefined') {
+                    output.innerHTML += `<div class="test-result success">✅ PhishGuard main module loaded</div>`;
+                } else {
+                    output.innerHTML += `<div class="test-result error">❌ PhishGuard main module not loaded</div>`;
+                }
+                
+            } catch (error) {
+                output.innerHTML += `<div class="test-result error">❌ Error: ${error.message}</div>`;
+            }
+        }
+        
+        // Run tests when page loads
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', runTests);
+        } else {
+            runTests();
+        }
+    </script>
+</body>
+</html>
